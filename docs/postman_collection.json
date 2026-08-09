@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "FK Book Crawler API",
+    "description": "Endpoints for the books.toscrape.com crawler REST API. Set the `base_url` and `api_key` collection variables before running.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "api_key", "value": "changeme-generate-a-real-key" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "List books",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": {
+          "raw": "{{base_url}}/books?page=1&page_size=20",
+          "host": ["{{base_url}}"],
+          "path": ["books"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "page_size", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List books - filtered by category, price, rating, sorted",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": {
+          "raw": "{{base_url}}/books?category=Poetry&min_price=10&max_price=60&rating=3&sort_by=price",
+          "host": ["{{base_url}}"],
+          "path": ["books"],
+          "query": [
+            { "key": "category", "value": "Poetry" },
+            { "key": "min_price", "value": "10" },
+            { "key": "max_price", "value": "60" },
+            { "key": "rating", "value": "3" },
+            { "key": "sort_by", "value": "price" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get book by id",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": "{{base_url}}/books/3c9f1a2b4d5e6f708192"
+      }
+    },
+    {
+      "name": "List recent changes",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-API-Key", "value": "{{api_key}}" }],
+        "url": {
+          "raw": "{{base_url}}/changes?page=1&page_size=50",
+          "host": ["{{base_url}}"],
+          "path": ["changes"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "page_size", "value": "50" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Unauthorized request (no API key)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/books"
+      }
+    }
+  ]
+}
