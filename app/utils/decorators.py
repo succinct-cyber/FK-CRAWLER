@@ -47,7 +47,7 @@ def async_retry(
                 attempt += 1
                 try:
                     return await func(*args, **kwargs)
-                except exceptions as exc:  # noqa: BLE001 - intentional broad catch, re-raised on exhaustion
+                except exceptions as exc:
                     if attempt >= max_attempts:
                         logger.error(
                             "%s failed permanently after %d attempts: %s",
@@ -57,7 +57,7 @@ def async_retry(
                         )
                         raise
                     delay = min(max_delay, base_delay * (2 ** (attempt - 1)))
-                    delay = random.uniform(0, delay)  # full jitter, avoids thundering herd
+                    delay = random.uniform(0, delay)
                     logger.warning(
                         "%s attempt %d/%d failed (%s); retrying in %.2fs",
                         func.__qualname__,

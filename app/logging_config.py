@@ -44,7 +44,6 @@ def configure_logging() -> None:
     file_handler.setFormatter(formatter)
     root.addHandler(file_handler)
 
-    # Quiet down noisy third-party loggers unless we're debugging.
     if level > logging.DEBUG:
         for noisy in ("httpx", "httpcore", "apscheduler", "pymongo"):
             logging.getLogger(noisy).setLevel(logging.WARNING)

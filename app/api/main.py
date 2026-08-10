@@ -4,7 +4,7 @@ Run locally with::
 
     uvicorn app.api.main:app --reload
 
-Interactive docs (Swagger UI) are available at ``/docs`` once running; every
+Swagger UI Interactive docs are available at ``/docs`` once running; every
 protected endpoint requires an ``X-API-Key`` header, which Swagger's
 "Authorize" button lets you supply once for the whole session.
 """
@@ -46,7 +46,7 @@ def create_app() -> FastAPI:
         ),
         version="1.0.0",
         lifespan=lifespan,
-        dependencies=[],  # per-router auth (see routers) rather than global, so /health stays public
+        dependencies=[],
     )
 
     app.include_router(books.router)

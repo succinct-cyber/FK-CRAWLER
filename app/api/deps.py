@@ -1,4 +1,5 @@
 """Shared FastAPI dependencies used across routers."""
+
 from __future__ import annotations
 
 from motor.motor_asyncio import AsyncIOMotorDatabase

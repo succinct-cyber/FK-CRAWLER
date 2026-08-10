@@ -96,7 +96,7 @@ class AsyncCrawlerClient:
             if response.status_code in _RETRYABLE_STATUS_CODES:
                 raise RetryableHTTPError(response.status_code, url)
 
-            response.raise_for_status()  # raises for other 4xx immediately, no retry
+            response.raise_for_status()  
             return response.text
 
         return await _do_get()

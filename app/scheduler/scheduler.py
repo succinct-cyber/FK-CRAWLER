@@ -59,7 +59,7 @@ def build_scheduler(settings: Settings | None = None) -> AsyncIOScheduler:
         replace_existing=True,
         misfire_grace_time=3600,
         coalesce=True,
-        max_instances=1,  # never let two crawl runs overlap
+        max_instances=1,
     )
     return scheduler
 

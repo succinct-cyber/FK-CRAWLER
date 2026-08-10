@@ -24,9 +24,6 @@ VALID_KEY = "test-key-123"
 @pytest_asyncio.fixture
 async def client(mongo_db):
     app.dependency_overrides[get_db] = lambda: mongo_db
-    # Fresh, generous limiter per test so rate-limit state never leaks
-    # between tests; the dedicated rate-limit test below overrides it again
-    # with a deliberately tiny limiter.
     app.dependency_overrides[get_rate_limiter] = lambda: SlidingWindowRateLimiter(1000, 3600)
 
     transport = ASGITransport(app=app)

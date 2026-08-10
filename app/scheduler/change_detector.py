@@ -59,7 +59,7 @@ def detect_book_change(
         return ChangeDetectionResult(record=record, changes=[change], is_new=True)
 
     if existing_doc.get("content_hash") == new_hash:
-        # Nothing meaningful changed; refresh crawl timestamp only.
+        
         record = BookRecord.from_raw(
             raw,
             now=now,

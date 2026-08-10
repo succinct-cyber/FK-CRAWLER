@@ -22,23 +22,23 @@ Python developer technical assessment.
 ## Architecture
 
 ```
-                     ┌─────────────┐
+                     ┌──────────────┐
                      │  Scheduler   │  (APScheduler, daily cron)
                      └──────┬───────┘
                             │ triggers
                             ▼
-┌────────────┐      ┌──────────────┐      ┌────────────────┐
+┌─────────────┐      ┌──────────────┐      ┌─────────────────┐
 │ books.to    │◄─────┤   Crawler    │─────►│    MongoDB      │
 │ scrape.com  │ async│ (httpx +bs4) │ async│ books /         │
-└────────────┘ HTTP  └──────────────┘ Motor│ change_log /    │
-                            │               │ crawl_checkpoints│
-                            ▼               └────────┬────────┘
-                    raw HTML snapshots               │
-                    (data/raw_html/*.html)            ▼
+└─────────────┘ HTTP └──────────────┘ Motor│ change_log /    │
+                            │              │crawl_checkpoints│
+                            ▼              └────────┬────────┘
+                    raw HTML snapshots              │
+                    (data/raw_html/*.html)          ▼
                                               ┌────────────────┐
-                                              │   FastAPI API   │
-                                              │ (API key +      │
-                                              │  rate limiting)  │
+                                              │   FastAPI API  │
+                                              │ (API key +     │
+                                              │  rate limiting)│
                                               └────────────────┘
 ```
 
@@ -83,8 +83,8 @@ docs/                     # sample Mongo documents, Postman collection
 ## Setup
 
 ```bash
-git clone <this-repo-url>
-cd fk_crawler
+git clone https://github.com/succinct-cyber/FK-CRAWLER
+cd FK-CRAWLER
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -254,8 +254,3 @@ runs the full suite with coverage on every push/PR.
   URLs, then fetch them concurrently) also makes it straightforward to
   shard phase two across multiple worker processes/machines by splitting
   `pending_book_urls` - the checkpoint schema already supports that.
-
-## Questions
-
-If anything above is unclear, please reach out - contact details are in the
-original assignment email.

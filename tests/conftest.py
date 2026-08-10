@@ -11,7 +11,7 @@ import os
 import pytest
 import pytest_asyncio
 
-# Configure a minimal, valid environment *before* any app module (which reads
+# Configure a minimal, valid environment before any app module (which reads
 # Settings at import time in a couple of places) gets imported.
 os.environ.setdefault("MONGO_URI", "mongodb://localhost:27017")
 os.environ.setdefault("MONGO_DB_NAME", "fk_books_test")
@@ -22,12 +22,11 @@ os.environ.setdefault("LOG_DIR", "logs")
 os.environ.setdefault("RAW_HTML_DIR", "data/raw_html_test")
 os.environ.setdefault("REPORTS_DIR", "data/reports_test")
 
-from app.config import get_settings  # noqa: E402
+from app.config import get_settings
 
 
 @pytest.fixture(autouse=True)
 def _clear_settings_cache():
-    """Ensure each test sees a fresh Settings instance reflecting env changes."""
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
@@ -35,7 +34,6 @@ def _clear_settings_cache():
 
 @pytest_asyncio.fixture
 async def mongo_db():
-    """An isolated, in-memory Motor-compatible database per test."""
     from mongomock_motor import AsyncMongoMockClient
 
     client = AsyncMongoMockClient()

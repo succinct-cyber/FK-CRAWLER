@@ -25,7 +25,6 @@ def test_unchanged_book_produces_no_changes():
     second = detect_book_change(raw, existing_doc=existing_doc)
     assert second.is_new is False
     assert second.changes == []
-    # content hash should be stable across re-crawls with identical data
     assert second.record.content_hash == first.record.content_hash
 
 

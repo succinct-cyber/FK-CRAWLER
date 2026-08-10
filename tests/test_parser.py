@@ -56,7 +56,7 @@ def test_parse_book_page_handles_malformed_page_gracefully():
     assert book.title == "Broken Book"
     assert book.price_excl_tax == 0.0
     assert book.rating == 0
-    assert book.available_count == 0  # "Weird format" has no parseable count
+    assert book.available_count == 0
     assert book.category == "Unknown"
 
 

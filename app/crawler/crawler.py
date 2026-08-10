@@ -68,17 +68,10 @@ class BookCrawler:
 
         async with AsyncCrawlerClient(self._settings) as client:
             if checkpoint.next_listing_page_url is not None:
-                # Discovery phase not yet complete (fresh run, or resumed
-                # mid-pagination) - walk remaining listing pages first.
                 await self._discover(client, checkpoint, run_id)
 
             summary = await self._fetch_all(client, checkpoint, run_id, started_at)
 
-        # A book only counts as "removed from the site" if we know for sure -
-        # i.e. we successfully re-crawled the catalogue and it wasn't there.
-        # URLs whose fetch merely *failed* this run must NOT be treated as
-        # removed (that would be a false positive caused by a transient
-        # error, not an actual site change).
         confirmed_present_or_failed = set(checkpoint.completed_book_urls) | set(checkpoint.failed_book_urls)
         removed_entries = detect_removed_books(previous_urls, confirmed_present_or_failed)
         for entry in removed_entries:
@@ -101,7 +94,7 @@ class BookCrawler:
         )
         return summary
 
-    # -- internal helpers ---------------------------------------------------
+    # -- internal helpers
 
     async def _load_or_create_checkpoint(self, run_id: str, *, resume: bool) -> CrawlCheckpoint:
         if resume:
@@ -160,7 +153,7 @@ class BookCrawler:
             try:
                 html = await client.get_text(url)
                 raw = parse_book_page(html, url)
-            except Exception:  # noqa: BLE001 - one bad page must not sink the whole run
+            except Exception:  
                 logger.exception("Failed to fetch/parse %s", url)
                 async with checkpoint_lock:
                     checkpoint.mark_failed(url)

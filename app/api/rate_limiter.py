@@ -3,7 +3,7 @@
 A dependency-free, async-safe sliding-window limiter keyed by API key. It is
 in-memory and therefore scoped to a single process; see the README's
 "Scaling the rate limiter" note for how to swap this for a Redis-backed
-implementation (same interface) when running multiple API workers/replicas.
+implementation when running multiple API workers/replicas.
 
 Algorithm: for each key we keep a deque of request timestamps. On each
 request we drop timestamps older than the window, then check whether the
@@ -75,11 +75,15 @@ async def enforce_rate_limit(
     api_key: str = Depends(require_api_key),
     limiter: SlidingWindowRateLimiter = Depends(get_rate_limiter),
 ) -> None:
+
+    
     """FastAPI dependency: apply the sliding-window limit, keyed by API key.
 
     Runs *after* ``require_api_key`` so unauthenticated requests are rejected
     with 401 before ever consuming a slot in the rate limit window.
     """
+
+    
     result = await limiter.check(api_key)
     request.state.rate_limit_remaining = result.remaining
     if not result.allowed:

@@ -5,13 +5,11 @@ import asyncio
 
 from app.api.rate_limiter import SlidingWindowRateLimiter
 
-
 async def test_allows_requests_under_the_limit():
     limiter = SlidingWindowRateLimiter(max_requests=3, window_seconds=10)
     for _ in range(3):
         result = await limiter.check("key-a")
         assert result.allowed is True
-
 
 async def test_blocks_requests_over_the_limit():
     limiter = SlidingWindowRateLimiter(max_requests=2, window_seconds=10)

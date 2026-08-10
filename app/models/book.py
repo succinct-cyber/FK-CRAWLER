@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Optional, Any
+from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
 
@@ -26,7 +26,7 @@ class CrawlStatus(str, Enum):
     OK = "ok"
     PARSE_ERROR = "parse_error"
     FETCH_ERROR = "fetch_error"
-    REMOVED = "removed"  # previously seen, no longer found on the site
+    REMOVED = "removed"
 
 
 class RawBookPage(BaseModel):
@@ -61,7 +61,7 @@ class RawBookPage(BaseModel):
 
     @field_validator("price_incl_tax")
     @classmethod
-    def _incl_not_below_excl(cls, incl: float, info) -> float:  # noqa: ANN001 - pydantic ValidationInfo
+    def _incl_not_below_excl(cls, incl: float, info) -> float:
         excl = info.data.get("price_excl_tax")
         if excl is not None and incl < excl - 1e-6:
             raise ValueError("price_incl_tax cannot be lower than price_excl_tax")
@@ -183,7 +183,7 @@ class PaginatedBooks(BaseModel):
     page_size: int
     total_pages: int
 
-    @computed_field  # type: ignore[misc]
+    @computed_field
     @property
     def has_next(self) -> bool:
         return self.page < self.total_pages

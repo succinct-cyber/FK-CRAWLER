@@ -8,7 +8,6 @@ from typing import Any
 
 from app.models.book import BookRecord, RawBookPage
 
-
 def _make_raw(**overrides) -> RawBookPage:
     defaults: dict[str, Any] = dict(
         title="  A   Light in the Attic  ",
@@ -64,7 +63,6 @@ def test_fingerprint_fields_are_deterministic():
 def test_book_record_from_raw_derives_stable_id():
     raw = _make_raw()
     record = BookRecord.from_raw(raw)
-    # same source_url -> same id, every time
     record2 = BookRecord.from_raw(raw)
     assert record.id == record2.id
     assert len(record.id) == 24
